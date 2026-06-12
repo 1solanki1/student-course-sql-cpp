@@ -19,7 +19,7 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-g++ -D_WIN32_WINNT=0x0501 -std=c++11 -Wall -Wextra src\main.cpp src\App.cpp src\Database.cpp src\Utils.cpp build\sqlite3.o -Ivendor\sqlite -o build\student_course_manager.exe
+g++ -D_WIN32_WINNT=0x0501 -std=c++11 -Wall -Wextra src\main.cpp build\sqlite3.o -Ivendor\sqlite -o build\student_course_manager.exe
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }

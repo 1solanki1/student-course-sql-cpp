@@ -4,27 +4,24 @@ A resume-ready C++ console application that uses SQL to manage students, courses
 
 ## What This Project Shows
 
-- C++ object-oriented programming
+- Simple C++ console programming
 - SQLite database integration through the SQLite C API
 - SQL schema design with primary keys, foreign keys, indexes, checks, and views
-- CRUD operations using prepared statements
+- Insert, select, and update operations using prepared statements
 - Reporting queries with joins, grouping, aggregation, and CASE expressions
 - A clean command-line workflow suitable for a GitHub portfolio
 
 ## Features
 
-- Add, list, update, and delete students
+- Add and list students
 - Add and list courses
 - Enroll students in courses
 - Add or update marks and grades
-- Search students by name, email, or course code
 - Load sample data for quick demo
 - Generate reports:
   - Top students by average marks
   - Average marks per course
-  - Students enrolled in a course
   - Pass/fail list
-  - Enrollment count per course
 
 ## Project Structure
 
@@ -32,12 +29,6 @@ A resume-ready C++ console application that uses SQL to manage students, courses
 student-course-sql-cpp/
   src/
     main.cpp
-    App.h
-    App.cpp
-    Database.h
-    Database.cpp
-    Utils.h
-    Utils.cpp
   sql/
     schema.sql
     seed.sql
@@ -126,15 +117,15 @@ college.db
 Inside the app menu, choose:
 
 ```text
-10. Load sample data
+7. Load sample data
 ```
 
 Then try:
 
 ```text
 2. List students
-6. List courses
-9. Reports
+4. List courses
+6. Reports
 ```
 
 ## Optional CMake Build
@@ -188,7 +179,7 @@ Connects students and courses.
 ## Example Resume Bullet
 
 **Student Course Management System using C++ and SQLite**  
-Built a console-based academic management system with C++ and SQLite, implementing CRUD operations, normalized relational tables, prepared statements, foreign-key constraints, and SQL reporting queries for student performance analytics.
+Built a console-based academic management system with C++ and SQLite, implementing student/course management, enrollments, prepared statements, foreign-key constraints, and SQL reports for student performance analytics.
 
 ## Skills to Mention
 
@@ -196,8 +187,6 @@ Built a console-based academic management system with C++ and SQLite, implementi
 - SQL
 - SQLite
 - DBMS
-- OOP
-- CRUD operations
 - Joins and aggregate queries
 - Prepared statements
 - Data validation

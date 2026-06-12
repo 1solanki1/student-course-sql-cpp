@@ -7,9 +7,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(student_course_manager
     src/main.cpp
-    src/App.cpp
-    src/Database.cpp
-    src/Utils.cpp
     vendor/sqlite/sqlite3.c
 )
 

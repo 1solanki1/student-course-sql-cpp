@@ -27,33 +27,29 @@ The schema is in `sql/schema.sql`. It includes:
 - Indexes
 - A reporting view
 
-## 4. Build the C++ Database Layer
+## 4. Build the C++ Program
 
-`Database.h` and `Database.cpp` wrap the SQLite C API. This keeps raw SQLite
-calls away from the main app logic.
+The complete beginner-friendly C++ code is in `src/main.cpp`.
 
 Important concepts used:
 
-- RAII for database and statement cleanup
+- Menu-driven programming
 - Prepared statements
-- Error handling with exceptions
+- SQL execution from C++
 
-## 5. Build the Application Layer
+## 5. Add Menu Options
 
-`App.h` and `App.cpp` contain the menu and workflows:
+The menu contains these workflows:
 
 - Add student
-- Update student
-- Delete student
 - Add course
 - Enroll student
-- Search students
 - Generate reports
 
-## 6. Add Utility Functions
+## 6. Add Helper Functions
 
-`Utils.h` and `Utils.cpp` handle input, validation, file reading, formatting,
-and grade calculation.
+Helper functions in `main.cpp` handle input, file reading, SQL execution, and
+grade calculation.
 
 ## 7. Add Sample Data
 
