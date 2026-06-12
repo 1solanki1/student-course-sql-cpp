@@ -35,10 +35,9 @@ student-course-sql-cpp/
     report_queries.sql
   vendor/
     sqlite/
-      README.md
+      sqlite3.c
+      sqlite3.h
   build.ps1
-  build.bat
-  CMakeLists.txt
   README.md
 ```
 
@@ -88,12 +87,6 @@ From the project folder, run:
 .\build.ps1
 ```
 
-Or use Command Prompt:
-
-```bat
-build.bat
-```
-
 The executable will be created here:
 
 ```text
@@ -126,15 +119,6 @@ Then try:
 2. List students
 4. List courses
 6. Reports
-```
-
-## Optional CMake Build
-
-If CMake is installed:
-
-```powershell
-cmake -S . -B build
-cmake --build build
 ```
 
 ## Database Tables
