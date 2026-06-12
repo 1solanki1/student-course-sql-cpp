@@ -1,11 +1,11 @@
 # SQLite Vendor Folder
 
-Place the official SQLite amalgamation files here before building:
+This folder contains the official SQLite amalgamation files used by the build:
 
 - `sqlite3.c`
 - `sqlite3.h`
 
-Download the SQLite amalgamation ZIP from:
+If they are missing, download the SQLite amalgamation ZIP from:
 
 https://www.sqlite.org/download.html
 

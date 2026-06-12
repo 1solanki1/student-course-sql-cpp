@@ -62,13 +62,20 @@ g++ --version
 gcc --version
 ```
 
-### Step 2: Download SQLite amalgamation
+### Step 2: Check SQLite files
 
-Open the SQLite download page:
+This project includes the SQLite amalgamation files here:
+
+```text
+vendor/sqlite/sqlite3.c
+vendor/sqlite/sqlite3.h
+```
+
+If these files are missing, download the SQLite amalgamation ZIP from:
 
 https://www.sqlite.org/download.html
 
-Download the SQLite amalgamation ZIP. After extracting it, copy these two files into `vendor/sqlite/`:
+After extracting it, copy these two files into `vendor/sqlite/`:
 
 ```text
 sqlite3.c
