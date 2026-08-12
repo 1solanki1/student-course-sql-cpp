@@ -1,295 +1,160 @@
-# Student Course Management System using Java and SQLite
+# Student Course Management System
 
-A resume-ready **Java console application** that uses SQLite and SQL to manage students, courses, enrollments, marks, grades, and academic reports.
+A console-based **Java, JDBC, and SQL** project for managing students, courses, enrollments, marks, grades, and academic reports.
 
-## What This Project Shows
+## Resume Title
 
-* Java console programming
-* Object-oriented programming fundamentals
-* SQLite database integration using JDBC
-* SQL database design with primary keys and foreign keys
-* Prepared statements for safe database operations
-* Insert, select, and update operations
-* Reporting queries using joins, grouping, aggregation, and `CASE`
-* Input validation and error handling
-* A clean command-line workflow suitable for a GitHub portfolio
+```text
+Student Course Management System — Java, JDBC, SQL
+```
+
+## Resume Bullet
+
+```text
+Developed a Student Course Management System using Java, JDBC, and SQL to manage students, courses, enrollments, and academic records through CRUD operations.
+```
 
 ## Features
 
-* Add and list students
-* Add and list courses
-* Enroll students in courses
-* Add or update marks and grades
-* Automatic grade calculation
-* Load sample data for a quick demo
-* Generate reports:
+- Add, view, update, and delete students
+- Add, view, update, and delete courses
+- Enroll students in courses
+- Add or update student marks
+- Delete enrollments
+- Automatically calculate grades from marks
+- Load sample data
+- Generate reports:
+  - Top students by average marks
+  - Average marks per course
+  - Pass/fail report
 
-  * Top students by average marks
-  * Average marks per course
-  * Pass/fail report
-* Store data locally using SQLite
+## Technologies Used
+
+- Java
+- JDBC
+- SQL
+- SQLite
+- Maven
 
 ## Project Structure
 
 ```text
-student-course-management-java/
-│
-├── src/
-│   └── StudentCourseManagementSystem.java
-│
-├── sql/
-│   ├── schema.sql
-│   └── seed.sql
-│
-├── README.md
-├── .gitignore
-└── pom.xml
+student-course-sql-cpp/
+  src/
+    StudentCourseManagementSystem.java
+  sql/
+    schema.sql
+    seed.sql
+    report_queries.sql
+  pom.xml
+  README.md
+  .gitignore
 ```
-
-## Technologies Used
-
-* **Java**
-* **SQLite**
-* **JDBC**
-* **SQL**
-* **Maven**
 
 ## Requirements
 
-Before running the project, install:
+Install:
 
-* Java JDK 11 or newer
-* Maven 3.8 or newer
+- Java JDK 11 or newer
+- Maven
 
-Check your installation:
+Check installation:
 
 ```powershell
 java --version
 mvn --version
 ```
 
-## Step-by-Step Setup on Windows
+## How To Run
 
-### Step 1: Clone the Repository
+Open PowerShell in the project folder.
 
-```powershell
-git clone https://github.com/your-username/student-course-management-java.git
-```
-
-Move into the project:
-
-```powershell
-cd student-course-management-java
-```
-
-### Step 2: Build the Project
-
-Run:
+Build the project:
 
 ```powershell
 mvn clean package
 ```
 
-Maven will download the SQLite JDBC dependency automatically and compile the Java application.
-
-### Step 3: Run the Application
-
-Run:
+Run the project:
 
 ```powershell
 mvn exec:java
 ```
 
-The application will start in the console.
-
-Alternatively, after building:
-
-```powershell
-java -cp "target/classes;path-to-sqlite-jdbc.jar" StudentCourseManagementSystem
-```
-
-Using Maven is recommended because it manages the JDBC dependency automatically.
-
-## Step 4: Load Sample Data
-
-Inside the application menu, choose:
-
-```text
-7. Load sample data
-```
-
-Then try:
-
-```text
-2. List students
-4. List courses
-6. Reports
-```
-
-## Application Menu
-
-```text
-============================================================
-Student Course Management System
-============================================================
-1. Add student
-2. List students
-3. Add course
-4. List courses
-5. Enroll student / update marks
-6. Reports
-7. Load sample data
-0. Exit
-```
-
-## Database
-
-The application uses a local SQLite database:
+The app creates this local database file automatically:
 
 ```text
 college.db
 ```
 
-The database is created automatically when the application starts.
-
-The SQL schema is stored in:
+## App Menu
 
 ```text
-sql/schema.sql
-```
-
-Sample data is stored in:
-
-```text
-sql/seed.sql
+1.  Add student
+2.  List students
+3.  Update student
+4.  Delete student
+5.  Add course
+6.  List courses
+7.  Update course
+8.  Delete course
+9.  Enroll student / update marks
+10. Delete enrollment
+11. Reports
+12. Load sample data
+0.  Exit
 ```
 
 ## Database Tables
 
 ### students
 
-Stores student information.
+Stores student details.
 
-| Column | Type    | Notes            |
-| ------ | ------- | ---------------- |
-| id     | INTEGER | Primary key      |
-| name   | TEXT    | Required         |
-| email  | TEXT    | Required, unique |
-| phone  | TEXT    | Optional         |
+| Column | Meaning |
+| --- | --- |
+| id | Student ID |
+| name | Student name |
+| email | Student email |
+| phone | Student phone number |
 
 ### courses
 
-Stores course information.
+Stores course details.
 
-| Column  | Type    | Notes            |
-| ------- | ------- | ---------------- |
-| id      | INTEGER | Primary key      |
-| code    | TEXT    | Required, unique |
-| title   | TEXT    | Required         |
-| credits | INTEGER | Course credits   |
+| Column | Meaning |
+| --- | --- |
+| id | Course ID |
+| code | Course code |
+| title | Course name |
+| credits | Course credits |
 
 ### enrollments
 
-Connects students with courses and stores their marks.
+Connects students with courses.
 
-| Column     | Type    | Notes                 |
-| ---------- | ------- | --------------------- |
-| student_id | INTEGER | Foreign key           |
-| course_id  | INTEGER | Foreign key           |
-| marks      | REAL    | 0 to 100              |
-| grade      | TEXT    | Calculated from marks |
+| Column | Meaning |
+| --- | --- |
+| student_id | Student ID |
+| course_id | Course ID |
+| marks | Student marks |
+| grade | Grade calculated from marks |
 
-## Grade System
+## Important SQL Concepts Used
 
-The application automatically calculates grades based on marks:
+- `CREATE TABLE`
+- `INSERT`
+- `SELECT`
+- `UPDATE`
+- `DELETE`
+- `JOIN`
+- `GROUP BY`
+- `ORDER BY`
+- `CASE`
+- Primary keys
+- Foreign keys
+- Prepared statements
 
-|  Marks | Grade |
-| -----: | :---- |
-| 90–100 | A+    |
-|  80–89 | A     |
-|  70–79 | B     |
-|  60–69 | C     |
-|  50–59 | D     |
-|  40–49 | E     |
-|   0–39 | F     |
+## Simple Interview Explanation
 
-## Reports
-
-The application provides three reports.
-
-### 1. Top Students
-
-Displays students ordered by their average marks.
-
-### 2. Average Marks Per Course
-
-Displays the average marks for every course.
-
-### 3. Pass / Fail Report
-
-Displays:
-
-```text
-Student | Course | Marks | Grade | Result
-```
-
-A mark of **40 or above** is considered a pass.
-
-## Example Resume Bullet
-
-**Student Course Management System using Java and SQLite**
-Built a console-based academic management system using Java, JDBC, and SQLite, implementing student and course management, enrollments, automatic grade calculation, prepared statements, foreign-key constraints, input validation, and SQL-based performance reports.
-
-## Skills to Mention
-
-* Java
-* Object-Oriented Programming
-* JDBC
-* SQL
-* SQLite
-* DBMS
-* Database Design
-* Prepared Statements
-* Foreign Keys
-* SQL Joins
-* Aggregate Functions
-* `GROUP BY`
-* `ORDER BY`
-* `CASE` Expressions
-* Data Validation
-* Exception Handling
-* Maven
-* Git & GitHub
-
-## GitHub Notes
-
-The generated SQLite database should **not** be uploaded to GitHub.
-
-The `.gitignore` file excludes:
-
-```text
-*.db
-*.sqlite
-*.sqlite3
-*.class
-target/
-.idea/
-.vscode/
-```
-
-This keeps the repository clean and allows each user to create their own local database.
-
-## Future Improvements
-
-Possible future improvements include:
-
-* Java Swing or JavaFX GUI
-* Student search functionality
-* Delete/update student functionality
-* Delete/update course functionality
-* Login system
-* Admin and student roles
-* GPA calculation
-* Export reports to CSV
-* REST API backend
-* MySQL/PostgreSQL support
+> This is a Java console application connected to an SQLite database using JDBC. It manages students, courses, and enrollments. I used SQL tables to store the data and JDBC prepared statements to perform CRUD operations safely. I also created reports using SQL joins and aggregate functions.

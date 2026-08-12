@@ -1,9 +1,8 @@
 build/
-*.exe
-*.o
-*.obj
 *.db
 *.sqlite
 *.sqlite3
-.vs/
+target/
+*.class
+.idea/
 .vscode/
